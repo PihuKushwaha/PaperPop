@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isTeam() {
+      return request.auth != null &&
+        firestore.exists(/databases/(default)/documents/team/$(request.auth.token.email.lower()));
+    }
+
+    // Customer photo uploads: only the owner of the folder writes; team can read
+    match /uploads/{uid}/{file=**} {
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow read: if request.auth != null && (request.auth.uid == uid || isTeam());
+    }
+
+    // Design proofs: team uploads, logged-in users read (via link)
+    match /proofs/{file=**} {
+      allow write: if isTeam() && request.resource.size < 20 * 1024 * 1024;
+      allow read: if request.auth != null;
+    }
+
+    // Product photos: public
+    match /products/{file=**} {
+      allow read: if true;
+      allow write: if isTeam();
+    }
+  }
+}
