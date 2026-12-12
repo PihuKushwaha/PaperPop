@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  ::selection { @apply bg-pop-lime text-ink; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold
+      transition-all duration-150 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none
+      disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-pop-lime shadow-pop; }
+  .btn-dark { @apply btn bg-ink text-paper; }
+  .btn-light { @apply btn bg-white shadow-pop-sm; }
+  .btn-ghost { @apply btn border-transparent bg-transparent hover:translate-y-0 hover:bg-ink/5; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+
+  .card { @apply rounded-2xl border-2 border-ink bg-white; }
+  .card-pop { @apply card shadow-pop; }
+
+  .input {
+    @apply w-full rounded-xl border-2 border-ink/15 bg-white px-4 py-2.5 text-sm outline-none transition
+      placeholder:text-ink/35 focus:border-ink;
+  }
+  .label { @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-semibold; }
+  .kicker { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60; }
+
+  .bg-dots {
+    background-image: radial-gradient(#111113 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
